@@ -1,0 +1,155 @@
+:root {
+  --cols: 2;
+  --rows: 3;
+  --piece-w: 220px;
+  --piece-h: 222px;
+  --gap: 4px;
+  --bg: #1b1420;
+  --card: #2a1f30;
+  --accent: #d8a34d;
+  --text: #f3e9dd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #3a2b41, var(--bg));
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: var(--text);
+  padding: 24px;
+}
+
+.wrap {
+  text-align: center;
+  max-width: 720px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.sub {
+  margin: 0 0 20px;
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.stats strong {
+  color: var(--accent);
+}
+
+button {
+  font-family: inherit;
+  background: var(--accent);
+  color: #241a1a;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(216, 163, 77, 0.35);
+}
+
+.board-container {
+  position: relative;
+  display: inline-block;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--piece-w));
+  grid-template-rows: repeat(var(--rows), var(--piece-h));
+  gap: var(--gap);
+  background: #100b13;
+  padding: var(--gap);
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.piece {
+  width: var(--piece-w);
+  height: var(--piece-h);
+  background-image: url('assets/mona-lisa.jpg');
+  background-size: calc(var(--cols) * 100%) calc(var(--rows) * 100%);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: transform 0.15s ease, outline 0.1s ease, filter 0.15s ease;
+  outline: 2px solid transparent;
+}
+
+.piece:hover {
+  filter: brightness(1.08);
+  transform: scale(1.015);
+}
+
+.piece.selected {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  transform: scale(0.97);
+  z-index: 2;
+}
+
+.win {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 6, 12, 0.55);
+  border-radius: 10px;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.win.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.win-card {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 28px 36px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.win-card h2 {
+  margin: 0 0 8px;
+  color: var(--accent);
+}
+
+.win-card p {
+  margin: 0 0 16px;
+  opacity: 0.85;
+}
+
+@media (max-width: 520px) {
+  :root {
+    --piece-w: 42vw;
+    --piece-h: 42vw;
+  }
+}

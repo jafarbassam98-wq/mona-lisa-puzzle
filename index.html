@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mona Lisa Puzzle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mona Lisa Puzzle</h1>
+    <p class="sub">Click a piece, then click another to swap them. Rebuild the painting!</p>
+
+    <div class="stats">
+      <span>Moves: <strong id="moves">0</strong></span>
+      <button id="shuffle">Shuffle</button>
+    </div>
+
+    <div class="board-container">
+      <div id="board" class="board"></div>
+      <div id="win" class="win hidden">
+        <div class="win-card">
+          <h2>Solved!</h2>
+          <p id="win-moves"></p>
+          <button id="play-again">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
